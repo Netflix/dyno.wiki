@@ -5,11 +5,11 @@ Dyno uses the [spy memcached client](https://code.google.com/p/spymemcached/) un
 Here is how you can init the dyno client
 
 1. First get the dyno client
-``
+```
 dependencies {
         compile "com.netflix.dyno:dyno-memcache:{LATEST VERSION}"
 }
-``
+```
 
 2. Build and init the client
 ```java
