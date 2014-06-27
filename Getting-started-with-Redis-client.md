@@ -33,7 +33,6 @@ The DynoJedisClient Builder will construct a default ConnectionPoolConfiguration
 					                          .setPort(port)
 					                          .setMaxTimeoutWhenExhausted(1000)
 					                          .setMaxConnsPerHost(5)
-                                                              .setLoadBalancingStrategy(LoadBalancingStrategy.TokenAware))
-					.build());
+                                                    .build());
 
 ```
