@@ -26,13 +26,13 @@ See here for all the [default configuration for the connection pool](https://git
 The DynoJedisClient Builder will construct a default ConnectionPoolConfigurationImpl object. If you want to override any of the configuration params, then it is easiest to just provide your own ConnectionPoolConfigurationImpl object to the builder. See example below
 
 ``` java
-	DynoJedisClient	client = new DynoJedisClient.Builder()
-                	                            .withApplicationName(APP)
-                                                    .withDynomiteClusterName(CLUSTER)
-			                            .withCPConfig(new ConnectionPoolConfigurationImpl(CLUSTER)
-					                          .setPort(port)
-					                          .setMaxTimeoutWhenExhausted(1000)
-					                          .setMaxConnsPerHost(5)
-                                                    .build());
+	DynoJedisClient client = new DynoJedisClient.Builder()
+									.withApplicationName(APP)
+									.withDynomiteClusterName(CLUSTER)
+									.withCPConfig(new ConnectionPoolConfigurationImpl(CLUSTER)
+												  .setPort(port)
+												  .setMaxTimeoutWhenExhausted(1000)
+												  .setMaxConnsPerHost(5)
+									.build());
 
 ```
