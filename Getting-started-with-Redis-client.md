@@ -24,6 +24,7 @@ See here for all the [default configuration for the connection pool](https://git
 
 ### Overriding the default config
 There are 2 ways to do this. One using the java object within code. The other is via fast properties.
+_Note that in both mechanisms, if you don't override anything, then the default is used. Defaults are listed below._
 
 #### Using the connection pool builder pattern (java object)
 The DynoJedisClient Builder will construct a default ConnectionPoolConfigurationImpl object. If you want to override any of the configuration params, then it is easiest to just provide your own connection pool object to the builder. The connection pool object uses a builder pattern that helps you explore all the overrides available. 
