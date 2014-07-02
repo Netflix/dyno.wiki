@@ -29,7 +29,7 @@ The DynoJedisClient Builder will construct a default ConnectionPoolConfiguration
 	DynoJedisClient client = new DynoJedisClient.Builder()
 									.withApplicationName(APP)
 									.withDynomiteClusterName(CLUSTER)
-									.withCPConfig(new ConnectionPoolConfigurationImpl(CLUSTER)
+									.withCPConfig(new ArchaiusConnectionPoolConfiguration(APP)
 												  .setPort(port)
 												  .setMaxTimeoutWhenExhausted(1000)
 												  .setMaxConnsPerHost(5)
