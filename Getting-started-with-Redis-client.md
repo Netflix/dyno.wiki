@@ -23,7 +23,11 @@ dependencies {
 See here for all the [default configuration for the connection pool](https://github.com/Netflix/dyno/blob/master/dyno-core/src/main/java/com/netflix/dyno/connectionpool/impl/ConnectionPoolConfigurationImpl.java)
 
 ### Overriding the default config
-The DynoJedisClient Builder will construct a default ConnectionPoolConfigurationImpl object. If you want to override any of the configuration params, then it is easiest to just provide your own ConnectionPoolConfigurationImpl object to the builder. See example below
+There are 2 ways to do this. One using the java object within code. The other is via fast properties.
+
+#### Using the connection pool builder pattern (java object)
+The DynoJedisClient Builder will construct a default ConnectionPoolConfigurationImpl object. If you want to override any of the configuration params, then it is easiest to just provide your own connection pool object to the builder. The connection pool object uses a builder pattern that helps you explore all the overrides available. 
+See example below
 
 ``` java
 	DynoJedisClient client = new DynoJedisClient.Builder()
@@ -36,3 +40,10 @@ The DynoJedisClient Builder will construct a default ConnectionPoolConfiguration
 									.build());
 
 ```
+
+#### Using Fast Properties
+| Property  | Name  | Default Value |
+| :------------ |:---------------:| -----:|
+| col 3 is      | some wordy text | $1600 |
+| col 2 is      | centered        |   $12 |
+| zebra stripes | are neat        |    $1 |
