@@ -43,7 +43,7 @@ See example below
 
 #### Using Fast Properties
 | Property  | Name  | Default Value |
-| :------------ |---------------:| -----:|
+| :------------ |:---------------| -----:|
 | Connection Port      | dyno.{APP}.connection.port | 8102 |
 | Num Connections to each dynomite node     | dyno.{APP}.connection.maxConnsPerHost | 1 |
 | Connection Timeout (ms)    | dyno.{APP}.connection.connectTimeout | 2000 |
