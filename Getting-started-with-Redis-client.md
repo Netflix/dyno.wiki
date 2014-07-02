@@ -44,6 +44,6 @@ See example below
 #### Using Fast Properties
 | Property  | Name  | Default Value |
 | :------------ |:---------------:| -----:|
-| col 3 is      | some wordy text | $1600 |
-| col 2 is      | centered        |   $12 |
-| zebra stripes | are neat        |    $1 |
+| Connection Port      | dyno.{APP}.connection.port | 8102 |
+| Num Connections to each dynomite node     | dyno.{APP}.connection.maxConnsPerHost | 1 |
+| Connection Timeout (ms)    | dyno.{APP}.connection.connectTimeout | 2000 |
