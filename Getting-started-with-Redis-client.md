@@ -16,6 +16,7 @@ dependencies {
 			DynoJedisClient jClient = new DynoJedisClient.Builder()
 					.withApplicationName(YOUR APP NAME)
 					.withDynomiteClusterName(YOUR DYNOMITE CLUSTER NAME)
+                                        .withDiscoveryClient(discoveryClient) 
 					.build();
 ```
 
