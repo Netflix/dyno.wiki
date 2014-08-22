@@ -20,6 +20,46 @@ dependencies {
 					.build();
 ```
 
+### Adding in your own host supplier
+
+Note that Dyno needs a host supplier so that it knows how to connect to your dynomite cluster. 
+If you use the **DiscoveryClient** as mentioned in the example above, then Dyno uses a **Eureka based HostSupplier** to connect to dynomite. This is the default in Netflix. 
+
+If you don't use DiscoveryClient, then you can provide your own impl. Here is a simple example on how to do that. 
+
+```java
+		
+			final HostSupplier customHostSupplier = new HostSupplier() {
+
+				final List<Host> hosts = new ArrayList<Host>();
+				
+				@Override
+				public Collection<Host> getHosts() {
+				
+		             
+					hosts.add(new Host("ec2-54-89-67-154.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
+					hosts.add(new Host("ec2-54-221-69-251.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
+					hosts.add(new Host("ec2-54-91-236-164.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
+					hosts.add(new Host("ec2-54-89-200-97.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
+		             
+					return hosts;
+				}
+				
+			};
+			
+            DynoJedisClient dynoClient = 
+            		new DynoJedisClient.Builder()
+            .withApplicationName("MY APP")
+            .withDynomiteClusterName("MY CLUSTER")
+            .withHostSupplier(customHostSupplier)
+            .build();
+             
+            dynoClient.set("foo", "puneetTest");
+            System.out.println("Value: " + dynoClient.get("foo"));
+            
+            dynoClient.stopClient();
+```
+
 ### Default Config
 See here for all the [default configuration for the connection pool](https://github.com/Netflix/dyno/blob/master/dyno-core/src/main/java/com/netflix/dyno/connectionpool/impl/ConnectionPoolConfigurationImpl.java)
 
