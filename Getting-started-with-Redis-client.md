@@ -29,27 +29,25 @@ If you don't use DiscoveryClient, then you can provide your own impl. Here is a 
 
 ```java
 		
-			final HostSupplier customHostSupplier = new HostSupplier() {
+final HostSupplier customHostSupplier = new HostSupplier() {
 
-				final List<Host> hosts = new ArrayList<Host>();
+final List<Host> hosts = new ArrayList<Host>();
 				
-				@Override
-				public Collection<Host> getHosts() {
+   @Override
+   public Collection<Host> getHosts() {
 				
-		             
-					hosts.add(new Host("ec2-54-89-67-154.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
-					hosts.add(new Host("ec2-54-221-69-251.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
-					hosts.add(new Host("ec2-54-91-236-164.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
-					hosts.add(new Host("ec2-54-89-200-97.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
-		             
-					return hosts;
-				}
-				
-			};
+             
+	hosts.add(new Host("ec2-54-89-67-154.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
+	hosts.add(new Host("ec2-54-221-69-251.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
+	hosts.add(new Host("ec2-54-91-236-164.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
+	hosts.add(new Host("ec2-54-89-200-97.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
+             
+	return hosts;
+   }
+};
 			
-            DynoJedisClient dynoClient = 
-            		new DynoJedisClient.Builder()
-            .withApplicationName("MY APP")
+DynoJedisClient dynoClient = new DynoJedisClient.Builder()
+                                 .withApplicationName("MY APP")
             .withDynomiteClusterName("MY CLUSTER")
             .withHostSupplier(customHostSupplier)
             .build();
