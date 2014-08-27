@@ -13,7 +13,7 @@ redis> KEYS foo*
 ```
 Now in distributed Redis your individual keys foo1, foo2, foo3 and foo4 can be on 3 different Redis instances. Using Dyno's scatter gather approach, a client can execute the same operation KEYS foo* on every dynomite node and then return the union of all the results. 
 The picture below illustrates how this works. 
-[[/images/scatter_gather.jpg|align=center]]
+[[/scatter_gather.jpg|align=center]]
 
 Here is the method in [https://github.com/Netflix/dyno/blob/master/dyno-jedis/src/main/java/com/netflix/dyno/jedis/DynoJedisClient.java](DynoJedisClient) for the keys api 
 ```java
