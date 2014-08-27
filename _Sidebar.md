@@ -1,7 +1,7 @@
-|[[Getting started with Dyno Jedis Client]]|
+[[Getting started with Dyno Jedis Client]]
 
-|[[Configuration]]|
+[[Configuration]]
 
-|[[Connection pool architecture]]|
+[[Connection pool architecture]]
 
-|[[Scatter Gather Operations]]|
+[[Scatter Gather Operations]]
