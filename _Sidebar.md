@@ -1,4 +1,4 @@
-[[Getting started with Dyno Jedis Client]]
+[[Getting started with Redis Client]]
 
 [[Configuration]]
 
