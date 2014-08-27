@@ -15,9 +15,7 @@ Now in distributed Redis your individual keys foo1, foo2, foo3 and foo4 can be o
 The picture below illustrates how this works. 
 [[/images/scatter_gather.jpg|align=center]]
 
-Here is the method in [DynoJedisClient](https://github.com/Netflix/dyno/blob/master/dyno-jedis/src/main/java/com/netflix/dyno/jedis/DynoJedisClient.java) 
-
-for the keys api 
+Here is the method in [DynoJedisClient.java](https://github.com/Netflix/dyno/blob/master/dyno-jedis/src/main/java/com/netflix/dyno/jedis/DynoJedisClient.java) for the keys api 
 ```java
 @Override
 public Set<String> keys(String pattern) {
@@ -25,7 +23,8 @@ public Set<String> keys(String pattern) {
 }
 ```
 
-And here is the component that scatter gather is implemented upon for any [https://github.com/Netflix/dyno/blob/master/dyno-core/src/main/java/com/netflix/dyno/connectionpool/ConnectionPool.java](ConnectionPool) in Dyno.
+And here is the component that scatter gather is implemented upon for any [ConnectionPool.java](https://github.com/Netflix/dyno/blob/master/dyno-core/src/main/java/com/netflix/dyno/connectionpool/ConnectionPool.java) in Dyno.
 ```java
- <R> Collection<OperationResult<R>> executeWithRing(Operation<CL, R> op) throws DynoException;
+ <R> public Collection<OperationResult<R>> executeWithRing(Operation<CL, R> op) 
+throws DynoException;
 ```
