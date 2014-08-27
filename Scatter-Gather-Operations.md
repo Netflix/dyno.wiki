@@ -15,7 +15,9 @@ Now in distributed Redis your individual keys foo1, foo2, foo3 and foo4 can be o
 The picture below illustrates how this works. 
 [[/images/scatter_gather.jpg|align=center]]
 
-Here is the method in [https://github.com/Netflix/dyno/blob/master/dyno-jedis/src/main/java/com/netflix/dyno/jedis/DynoJedisClient.java](DynoJedisClient) for the keys api 
+Here is the method in [DynoJedisClient](https://github.com/Netflix/dyno/blob/master/dyno-jedis/src/main/java/com/netflix/dyno/jedis/DynoJedisClient.java) 
+
+for the keys api 
 ```java
 @Override
 public Set<String> keys(String pattern) {
