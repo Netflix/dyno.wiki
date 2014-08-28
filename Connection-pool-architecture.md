@@ -1,6 +1,7 @@
-[[/images/conn_pool.jpg]]
+### Here are the key components of the Dyno client architecture.
 
-Key components
+[[/images/conn_pool.jpg|align=center]]
+
 
 ##Dyno Jedis Client 
 This is the top level client that is used by callers to execute operations against a Dynomite cluster backed by Redis. It uses the [Jedis Client](https://github.com/xetorthio/jedis) underneath which encapsulates a single connection to a single Dynomite node (also running Redis on that node). 
