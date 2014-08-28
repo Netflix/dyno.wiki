@@ -22,6 +22,13 @@ public Map<String, String> hgetAll(final String key)  {
 ```
 
 ##ConnectionPool
-This is the core of the library that brings all the other components together. Main responsibilities include
-* Accept requests from the DynoJedisClient component and execute them with some resiliency.
-* Use provided configuration to control behavior of each of the component it co-ordinates
+This is the core of the library that brings everything together. It co-ordinates all the other components together to enable execution of **commands** against a backend system like Dynomite. 
+
+Main responsibilities include
+* Use provided configuration to control behavior of each of the component it co-ordinates.
+* Accept input from an external HostSupplier, and init HostConnectionPool(s) for each host. 
+* Manage HostConnectionPool(s) as Hosts go in and out of the Dynomite ring.
+* Accept requests from the DynoJedisClient component and execute them with configurable retries.
+* Use HostSelectionStrategy (RoundRobin or TokenAware) to select HostConnectionPool when executing a request from DynoJedisClient
+* Provide metrics / stats about operation execution and operations on the connection pools.
+* Provide feedback to the ConnectionPoolHealthTracker for HostConnectionPool(s) with high error rates
