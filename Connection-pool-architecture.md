@@ -36,9 +36,21 @@ Please plug in your own to get started with Dyno. Here is the simple interface t
 public Collection<Host> getHosts();
 ``` 
 
+###ConnectionPoolConfiguration
+This is the main module for configuring everything in Dyno. More details on config can be found [[Configuration]]
+
 ###HostSelectionStrategy
 Used for selecting what HostConnectionPool to use when executing a request. 2 main strategies exist - **RoundRobin** and **TokenAware**. Note that this component needs to use a **TokenMapSupplier** which refreshes it's state with the Dynomite server side topology. This helps the component map a given operation / key to a backend Dynomite node. 
 
+###ConnectionPoolMonitor
+This is the component that tracks metrics / counters for all the operations in Dyno. 
+* It gives insight into success/errors for each of the Dyno operations as dictated by clients such as Dyno Jedis Client. 
+* It also gives insight into the functioning of the connection pool components. 
+As a default, Dyno uses an impl based off [Servo](https://github.com/Netflix/servo/wiki) which is wired to send metrics to our internal metrics system. 
+
+Here are a couple options to get your metrics flowing to your system
+* Implement the [ConnectionPoolMonitor.java](https://github.com/Netflix/dyno/blob/master/dyno-core/src/main/java/com/netflix/dyno/connectionpool/ConnectionPoolMonitor.java) interface
+* Extend this [CountingConnectionPoolMonitorImpl.java](https://github.com/Netflix/dyno/blob/master/dyno-core/src/main/java/com/netflix/dyno/connectionpool/impl/CountingConnectionPoolMonitor.java) class
 
 ###HostConnectionPool
 This is a pool of connections to a single Dynomite node. 
