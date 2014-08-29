@@ -1,11 +1,15 @@
-### Here are the key components of the Dyno client architecture.
-
-Note that Dyno was largely inspired from [Astyanax](https://github.com/Netflix/astyanax/wiki) which is the connection pool library for talking to Cassandra. Dyno was written as a generic connection pool library which is highly configurable and pluggable. It is also agnostic to the client protocol underneath. Hence one can use Dyno with different plugins underneath such as Jedis, Memcached, HttpClient, Thrift etc. 
+###Overview
+Dyno was largely inspired from [Astyanax](https://github.com/Netflix/astyanax/wiki) which is the connection pool library for talking to Cassandra. Dyno was written as a generic connection pool library which is highly configurable and pluggable. It is also agnostic to the client protocol underneath. Hence one can use Dyno with different plugins underneath such as Jedis, Memcached, HttpClient, Thrift etc. 
 
 With the first release of Dyno, we have the plugin impl for [Jedis Client](https://github.com/xetorthio/jedis) for talking to a Redis based Dynomite system. 
-Plugins based off of [Redisson](https://github.com/mrniko/redisson) are coming soon. 
-One can also write a [spy memcached](https://code.google.com/p/spymemcached/) plugin for Dyno. 
-Dyno can also be used with [HttpClient](http://hc.apache.org/httpcomponents-client-ga/httpclient/apidocs/org/apache/http/client/HttpClient.html) to do load balancing and connection pooling of connections to another http based services like [ElasticSearch](http://www.elasticsearch.org/), [Riak](http://basho.com/riak/) et all. 
+
+**Plugins based off of [Redisson](https://github.com/mrniko/redisson) are coming soon. **
+
+Other possible plugins
+* [spy memcached](https://code.google.com/p/spymemcached/) plugin for Dyno. 
+* Dyno can also be used with [HttpClient](http://hc.apache.org/httpcomponents-client-ga/httpclient/apidocs/org/apache/http/client/HttpClient.html) to do load balancing and connection pooling of connections to another http based services like [ElasticSearch](http://www.elasticsearch.org/), [Riak](http://basho.com/riak/) et all. 
+
+### Here are the key components of the Dyno client architecture.
 
 [[/images/conn_pool.jpg|align=center]]
 
