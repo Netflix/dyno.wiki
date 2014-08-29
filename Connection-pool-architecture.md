@@ -3,7 +3,7 @@ Dyno was largely inspired from [Astyanax](https://github.com/Netflix/astyanax/wi
 
 With the first release of Dyno, we have the plugin impl for [Jedis Client](https://github.com/xetorthio/jedis) for talking to a Redis based Dynomite system. 
 
-**Plugins based off of [Redisson](https://github.com/mrniko/redisson) are coming soon. **
+**Plugins based off of [Redisson](https://github.com/mrniko/redisson) are coming soon.**
 
 Other possible plugins
 * [spy memcached](https://code.google.com/p/spymemcached/) plugin for Dyno. 
