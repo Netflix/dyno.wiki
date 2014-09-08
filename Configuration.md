@@ -18,7 +18,7 @@ Here is a list of the config available in Dyno
 | Load Balancing Strategy  | Round Robin or Token Aware lb | TokenAware | setLoadBalancingStrategy(LoadBalancingStrategy.RoundRobin) | dyno.{APP}.lbStrategy |
 | Retry Policy Factory |Factory for vending RetryPolicy| RunOnce | setRetryPolicyFactory(..) | dyno.{APP}.retryPolicy |
 | Host Supplier | Supplier for List<Host> | EurekaBasedSupplier | withHostSupplier(..) | n/a |
-|Token Map Supplier | Dynomite Topology Supplier | curl "http://localhost:22222/cluster_describe" | withTokenSupplier(..) | n/a |
+|Token Map Supplier | Dynomite Topology Supplier | localhost:22222/cluster_describe | withTokenSupplier(..) | n/a |
 |Error Monitor Factory | Error Monitors for tracking connection errors | 10 consecutive errors cause conn pool recycle | withErrorMonitorFactory(..) | n/a |
 
    
