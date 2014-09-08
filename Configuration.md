@@ -9,16 +9,16 @@ Here is a list of the config available in Dyno
 
 | Config  | Description | Default Value | Config Impl Override Example | Property Name | 
 | :------------- | :---------------------------------------- | -------------: | :------------- |:------------ |
-| Connection Port  | Dynomite Server Side Port  | 8102 | setPort(8080) | dyno.{APP}.connection.port |
-| Max Conns Per Host  | Num conns to each dynomite node | 1 | setMaxConnsPerHost(3) | dyno.{APP}.connection.maxConnsPerHost |
-| Socket Timeout | Max socket timeout (millis)| 12000 | setSocketTimeout(2) | dyno.{APP}.connection.socketTimeout |
-| Connect Timeout | Max connect timeout when creating connection to server| 3000 | setConnectTimeout(2) | dyno.{APP}.connection.connectTimeout |
-| Max Failover Count | Max failovers when getting a fallback connection | 3 | setMaxFailoverCount(2) | dyno.{APP}.connection.maxFailoverCount |
-| Max Timeout When Exhausted  | Max time in millis to wait for a connection from entire conn pool | 2000 | setMaxTimeoutWhenExhausted(5000) | dyno.{APP}.connection.maxTimeoutWhenExhausted |
-| Load Balancing Strategy  | Round Robin or Token Aware lb | TokenAware | setLoadBalancingStrategy(..) | dyno.{APP}.lbStrategy |
-| Retry Policy Factory |Factory for vending RetryPolicy| RunOnce | setRetryPolicyFactory(..) | dyno.{APP}.retryPolicy |
-| Host Supplier | Supplier for List<Host> | EurekaBasedSupplier | withHostSupplier(..) | n/a |
-|Token Map Supplier | Dynomite Topology Supplier | localhost:22222/cluster_describe | withTokenSupplier(..) | n/a |
-|Error Monitor Factory | Error Monitors for tracking connection errors | 10 consecutive errors cause conn pool recycle | withErrorMonitorFactory(..) | n/a |
+| ConnectionPort  | Dynomite_Server_Side_Port  | 8102 | setPort(8080) | dyno.{APP}.connection.port |
+| MaxConnsPerHost  | Num_conns_to_each_dynomite_node | 1 | setMaxConnsPerHost(3) | dyno.{APP}.connection.maxConnsPerHost |
+| SocketTimeout | Max socket timeout (millis)| 12000 | setSocketTimeout(2) | dyno.{APP}.connection.socketTimeout |
+| ConnectTimeout | Max connect timeout when creating connection to server| 3000 | setConnectTimeout(2) | dyno.{APP}.connection.connectTimeout |
+| MaxFailoverCount | Max failovers when getting a fallback connection | 3 | setMaxFailoverCount(2) | dyno.{APP}.connection.maxFailoverCount |
+| MaxTimeoutWhenExhausted  | Max time in millis to wait for a connection from entire conn pool | 2000 | setMaxTimeoutWhenExhausted(5000) | dyno.{APP}.connection.maxTimeoutWhenExhausted |
+| LoadBalancingStrategy  | Round Robin or Token Aware lb | TokenAware | setLoadBalancingStrategy(..) | dyno.{APP}.lbStrategy |
+| RetryPolicyFactory |Factory for vending RetryPolicy| RunOnce | setRetryPolicyFactory(..) | dyno.{APP}.retryPolicy |
+| HostSupplier | Supplier for List<Host> | EurekaBasedSupplier | withHostSupplier(..) | n/a |
+|TokenMapSupplier | Dynomite Topology Supplier | localhost:22222/cluster_describe | withTokenSupplier(..) | n/a |
+|ErrorMonitorFactory | Error Monitors for tracking connection errors | 10 consecutive errors cause conn pool recycle | withErrorMonitorFactory(..) | n/a |
 
    
