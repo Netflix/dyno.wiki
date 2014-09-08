@@ -9,7 +9,7 @@ Here is a list of the config available in Dyno
 
 | Config  | Description | Default Value | Config Impl Override Example | Property Name | 
 | :------------- | :---------------------------------------- | :------------- | :------------- |:------------ |
-| ConnectionPort  | Dynomite Server Side Port  | 8102 | setPort(8080) | dyno.{APP}.connection.port |
+| ConnectionPort  | Dynomite_Server_Side_Port  | 8102 | setPort(8080) | dyno.{APP}.connection.port |
 | MaxConnsPerHost  | Num conns to each dynomite node | 1 | setMaxConnsPerHost(3) | dyno.{APP}.connection.maxConnsPerHost |
 | SocketTimeout | Max socket timeout (millis)| 12000 | setSocketTimeout(2) | dyno.{APP}.connection.socketTimeout |
 | ConnectTimeout | Max connect timeout when creating connection to server| 3000 | setConnectTimeout(2) | dyno.{APP}.connection.connectTimeout |
