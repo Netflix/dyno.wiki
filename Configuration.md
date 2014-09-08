@@ -15,7 +15,7 @@ Here is a list of the config available in Dyno
 | Connect Timeout | Max connect timeout when creating connection to server| 3000 | setConnectTimeout(2) | dyno.{APP}.connection.connectTimeout |
 | Max Failover Count | Max failovers when getting a fallback connection | 3 | setMaxFailoverCount(2) | dyno.{APP}.connection.maxFailoverCount |
 | Max Timeout When Exhausted  | Max time in millis to wait for a connection from entire conn pool | 2000 | setMaxTimeoutWhenExhausted(5000) | dyno.{APP}.connection.maxTimeoutWhenExhausted |
-| Load Balancing Strategy  | Round Robin or Token Aware lb | TokenAware | setLoadBalancingStrategy(LoadBalancingStrategy.RoundRobin) | dyno.{APP}.lbStrategy |
+| Load Balancing Strategy  | Round Robin or Token Aware lb | TokenAware | setLoadBalancingStrategy(..) | dyno.{APP}.lbStrategy |
 | Retry Policy Factory |Factory for vending RetryPolicy| RunOnce | setRetryPolicyFactory(..) | dyno.{APP}.retryPolicy |
 | Host Supplier | Supplier for List<Host> | EurekaBasedSupplier | withHostSupplier(..) | n/a |
 |Token Map Supplier | Dynomite Topology Supplier | localhost:22222/cluster_describe | withTokenSupplier(..) | n/a |
