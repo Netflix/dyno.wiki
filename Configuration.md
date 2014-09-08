@@ -16,9 +16,9 @@ Here is a list of the config available in Dyno
 | Max Failover Count | Max failovers when getting a fallback connection | 3 | setMaxFailoverCount(2) | dyno.{APP}.connection.maxFailoverCount |
 | Max Timeout When Exhausted  | Max time in millis to wait for a connection from entire conn pool | 2000 | setMaxTimeoutWhenExhausted(5000) | dyno.{APP}.connection.maxTimeoutWhenExhausted |
 | Load Balancing Strategy  | Round Robin or Token Aware lb | TokenAware | setLoadBalancingStrategy(LoadBalancingStrategy.RoundRobin) | dyno.{APP}.lbStrategy |
-| Retry Policy Factory |Factory for vending RetryPolicy| RunOnce | setRetryPolicyFactory(new RetryNTimes.RetryFactory(3)) | dyno.{APP}.retryPolicy |
-| Host Supplier | Supplier for List<Host> | EurekaBasedSupplier | withHostSupplier(new HostSupplier() {...} ) | n/a |
-|Token Map Supplier | Dynomite Topology Supplier | curl "http://localhost:22222/cluster_describe" | withTokenSupplier(new TokenMapSupplier() {...} ) | n/a |
-|Error Monitor Factory | Error Monitors for tracking connection errors | 10 consecutive errors cause conn pool recycle | withErrorMonitorFactory(new ErrorMonitorFactory() {...} ) | n/a |
+| Retry Policy Factory |Factory for vending RetryPolicy| RunOnce | setRetryPolicyFactory(..) | dyno.{APP}.retryPolicy |
+| Host Supplier | Supplier for List<Host> | EurekaBasedSupplier | withHostSupplier(..) | n/a |
+|Token Map Supplier | Dynomite Topology Supplier | curl "http://localhost:22222/cluster_describe" | withTokenSupplier(..) | n/a |
+|Error Monitor Factory | Error Monitors for tracking connection errors | 10 consecutive errors cause conn pool recycle | withErrorMonitorFactory(..) | n/a |
 
    
