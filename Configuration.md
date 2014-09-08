@@ -7,7 +7,7 @@ etc
 Here is a list of the config available in Dyno
 ###Config table 
 
-| First Header  | Second Header |
-| ------------- | ------------- |
+| Config  | Description | Default Value | Config Impl Override | Property Name | 
+| ------------- | ------------- | ------------- | ------------- |------------ |
 | Content Cell  | Content Cell  |
 | Content Cell  | Content Cell  |
