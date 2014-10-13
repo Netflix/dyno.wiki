@@ -36,6 +36,7 @@ for (int i=0; i<numKeys; i++) {
 
 ## Using Jedis Pipeline
 Dyno also supports Redis commands pipelining as provided by the Jedis client underneath. 
+
 **Note - Since Dyno is token aware and uses the specific connection, you must ensure that you use the same keys for the pipeline example**
 ```java
 DynoJedisPipeline pipeline = client.pipelined();
