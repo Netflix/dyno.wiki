@@ -38,12 +38,10 @@ for (int i=0; i<numThreads; i++) {
 		return null;
 	}
 });
-
 		
-		Thread.sleep(5000);
-		stop.set(true);
-		latch.await();
+Thread.sleep(5000);
+stop.set(true);
+latch.await();
 		
-		threadPool.shutdownNow();
-
+threadPool.shutdownNow();
 ```
