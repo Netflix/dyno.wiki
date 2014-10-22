@@ -1,5 +1,9 @@
-**Since Dyno is token aware and sends all your commands to just one Dynomite server depending on the token hash - please ensure that all commands used within one pipeline have the same key**
+**USE WITH CAUTION**
 
+* Since Dyno is token aware and sends all your commands to just one Dynomite server depending on the token hash - please ensure that all commands used within one pipeline have the same key
+* Also every thread must use it's own pipeline. Multiple threads can use the same Dyno client in a thread safe manner, but must NOT share pipelines among each other. 
+
+Pipelining example using multiple threads 
 ```java
 int numThreads = 5; 
 		
