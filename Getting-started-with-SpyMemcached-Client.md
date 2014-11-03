@@ -1,0 +1,1 @@
+### Currently, this is work in progress. Please use SpyMemcached instead. Dyno Memcached client coming soon. 
