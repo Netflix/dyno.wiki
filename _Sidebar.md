@@ -5,3 +5,5 @@
 [[Connection pool architecture]]
 
 [[Scatter Gather Operations]]
+
+[[Getting started with Memcached Client]]
