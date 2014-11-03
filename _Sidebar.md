@@ -6,4 +6,4 @@
 
 [[Scatter Gather Operations]]
 
-[[Getting started with Memcached Client]]
+[[Getting started with SpyMemcached Client]]
