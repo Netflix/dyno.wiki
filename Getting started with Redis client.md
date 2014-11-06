@@ -39,10 +39,10 @@ final List<Host> hosts = new ArrayList<Host>();
    public Collection<Host> getHosts() {
 				
              
-	hosts.add(new Host("ec2-54-89-67-154.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
-	hosts.add(new Host("ec2-54-221-69-251.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
-	hosts.add(new Host("ec2-54-91-236-164.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
-	hosts.add(new Host("ec2-54-89-200-97.compute-1.amazonaws.com", 8102, Status.Up).setDC("us-east-1c"));
+	hosts.add(new Host("hostname1", 9080, Status.Up).setDC("us-east-1c"));
+	hosts.add(new Host("hostname2", 9080, Status.Up).setDC("us-east-1c"));
+	hosts.add(new Host("hostname3", 9080, Status.Up).setDC("us-east-1c"));
+	hosts.add(new Host("hostname4", 9080, Status.Up).setDC("us-east-1c"));
              
 	return hosts;
    }
@@ -68,14 +68,14 @@ I've uploaded an abstract impl for this [**AbstractTokenMapSupplier**](https://g
 When you extend this, all you have to do is provide the default json payload that it expects. See the unit test there as an example
 
 ```java
-final String json = "[{\"token\":\"3051939411\",\"hostname\":\"ec2-54-237-143-4.compute-1.amazonaws.com\",\"dc\":\"florida\",\"ip\":\"54.237.143.4\",\"zone\":\"us-east-1d\",\"location\":\"us-east-1\"}\"," +
-				"\"{\"token\":\"188627880\",\"hostname\":\"ec2-50-17-65-2.compute-1.amazonaws.com\",\"dc\":\"florida\",\"ip\":\"50.17.65.2\",\"zone\":\"us-east-1d\",\"location\":\"us-east-1\"},\"" +
-				"\"{\"token\":\"2019187467\",\"hostname\":\"ec2-54-83-87-174.compute-1.amazonaws.com\",\"dc\":\"florida-v001\",\"ip\":\"54.83.87.174\",\"zone\":\"us-east-1c\",\"location\":\"us-east-1\"},\"" +
-				"\"{\"token\":\"3450843231\",\"hostname\":\"ec2-54-81-138-73.compute-1.amazonaws.com\",\"dc\":\"florida-v001\",\"ip\":\"54.81.138.73\",\"zone\":\"us-east-1c\",\"location\":\"us-east-1\"},\""+
-				"\"{\"token\":\"587531700\",\"hostname\":\"ec2-54-82-176-215.compute-1.amazonaws.com\",\"dc\":\"florida-v001\",\"ip\":\"54.82.176.215\",\"zone\":\"us-east-1c\",\"location\":\"us-east-1\"},\"" +
-				"\"{\"token\":\"3101134286\",\"hostname\":\"ec2-54-82-83-115.compute-1.amazonaws.com\",\"dc\":\"florida-v000\",\"ip\":\"54.82.83.115\",\"zone\":\"us-east-1e\",\"location\":\"us-east-1\"},\"" +
-				"\"{\"token\":\"237822755\",\"hostname\":\"ec2-54-211-220-55.compute-1.amazonaws.com\",\"dc\":\"florida-v000\",\"ip\":\"54.211.220.55\",\"zone\":\"us-east-1e\",\"location\":\"us-east-1\"},\"" +
-				"\"{\"token\":\"1669478519\",\"hostname\":\"ec2-54-80-65-203.compute-1.amazonaws.com\",\"dc\":\"florida-v000\",\"ip\":\"54.80.65.203\",\"zone\":\"us-east-1e\",\"location\":\"us-east-1\"}]\"";
+final String json = "[{\"token\":\"3051939411\",\"hostname\":\"hostname1\",\"zone\":\"us-east-1d\"}\"," +
+				"\"{\"token\":\"188627880\",\"hostname\":\"hostname2\",\"zone\":\"us-east-1d\"},\"" +
+				"\"{\"token\":\"2019187467\",\"hostname\":\"hostname3\",\"zone\":\"us-east-1c\"},\"" +
+				"\"{\"token\":\"3450843231\",\"hostname\":\"hostname4\",\"zone\":\"us-east-1c\"},\""+
+				"\"{\"token\":\"587531700\",\"hostname\":\"hostname5\",\"zone\":\"us-east-1c\"},\"" +
+				"\"{\"token\":\"3101134286\",\"hostname\":\"hostname6\",\"zone\":\"us-east-1e\"},\"" +
+				"\"{\"token\":\"237822755\",\"hostname\":\"hostname7","zone\":\"us-east-1e\"},\"" +
+				"\"{\"token\":\"1669478519\",\"hostname\":\"hostname8\",\"zone\":\"us-east-1e\"}]\"";
 
 private TokenMapSupplier testTokenMapSupplier = new AbstractTokenMapSupplier() {
 
