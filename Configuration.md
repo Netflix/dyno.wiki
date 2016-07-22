@@ -14,19 +14,19 @@ Note that the value of ```{APP}``` below is the value passed to ```DynoJedisBuil
 
 | Configuration Option                                 | Default Value                    | Archaius Property Name | 
 | :----------------------------------------------------| :------------------------------- | :--------------------- |
-| [CompressionStrategy](#CompressionStrategy)          | NONE                             | dyno.{APP}.compressionStrategy |
-| [CompressionThreshold](#CompressionThreshold)        | 5120                             | dyno.{APP}.config.compressionThreshold |
-| [ConnectionPort](#ConnectionPort)                    | 8102                             | dyno.{APP}.connection.port |
-| [ConnectTimeout](#ConnectionTimeout)                 | 3000                             | dyno.{APP}.connection.connectTimeout |
-| [ErrorMonitorFactory](#ErrorMonitorFactory)          | SimpleErrorMonitorFactory        | N/A, can only be set programmatically |
+| [CompressionStrategy](#compressionstrategy)          | NONE                             | dyno.{APP}.compressionStrategy |
+| [CompressionThreshold](#compressionthreshold)        | 5120                             | dyno.{APP}.config.compressionThreshold |
+| [ConnectionPort](#connectionport)                    | 8102                             | dyno.{APP}.connection.port |
+| [ConnectTimeout](#connecttimeout)                    | 3000                             | dyno.{APP}.connection.connectTimeout |
+| [ErrorMonitorFactory](#errormonitorfactory)          | SimpleErrorMonitorFactory        | N/A, can only be set programmatically |
 | [HostSupplier](#hostsupplier)                        | EurekaHostsSupplier              | N/A, set when constructing client instance |
-| [LoadBalancingStrategy](#LoadBalancingStrategy)      | TokenAware                       | dyno.{APP}.lbStrategy |
-| [MaxConnsPerHost](#MaxConnsPerHost)                  | 3                                | dyno.{APP}.connection.maxConnsPerHost |
+| [LoadBalancingStrategy](#loadbalancingstrategy)      | TokenAware                       | dyno.{APP}.lbStrategy |
+| [MaxConnsPerHost](#maxconnsperhost)                  | 3                                | dyno.{APP}.connection.maxConnsPerHost |
 | [MaxFailoverCount](#MaxFailoverCount)                | 3                                | dyno.{APP}.connection.maxFailoverCount |
-| [MaxTimeoutWhenExhausted](#MaxTimeoutWhenExhausted)  | 2000                             | dyno.{APP}.connection.maxTimeoutWhenExhausted|
-| [RetryPolicyFactory](#RetryPolicyFactory)            | RunOnce                          | dyno.{APP}.retryPolicy |
-| [SocketTimeout](#SocketTimeout)                      | 12000                            | dyno.{APP}.connection.socketTimeout |
-| [TokenMapSupplier](#TokenMapSupplier)                | HttpEndpointBasedTokenMapSupplier | N/A, can only be set programmatically |
+| [MaxTimeoutWhenExhausted](#maxtimeoutwhenexhausted)  | 2000                             | dyno.{APP}.connection.maxTimeoutWhenExhausted|
+| [RetryPolicyFactory](#retrypolicyfactory)            | RunOnce                          | dyno.{APP}.retryPolicy |
+| [SocketTimeout](#sockettimeout)                      | 12000                            | dyno.{APP}.connection.socketTimeout |
+| [TokenMapSupplier](#tokenmapsupplier)                | localhost:22222/cluster_describe | N/A, can only be set programmatically |
 
 ####CompressionStrategy
 Specifies what type of strategy to use when determining if data should be compressed prior to sending to Dynomite. This is expressed in **bytes** and by default is off.
