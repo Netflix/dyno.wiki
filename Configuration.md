@@ -26,7 +26,7 @@ Note that the value of ```{APP}``` below is the value passed to ```DynoJedisBuil
 | [MaxTimeoutWhenExhausted](#MaxTimeoutWhenExhausted)  | 2000                             | dyno.{APP}.connection.maxTimeoutWhenExhausted|
 | [RetryPolicyFactory](#RetryPolicyFactory)            | RunOnce                          | dyno.{APP}.retryPolicy |
 | [SocketTimeout](#SocketTimeout)                      | 12000                            | dyno.{APP}.connection.socketTimeout |
-| [TokenMapSupplier](#TokenMapSupplier)                | localhost:22222/cluster_describe | N/A, can only be set programmatically |
+| [TokenMapSupplier](#TokenMapSupplier)                | HttpEndpointBasedTokenMapSupplier | N/A, can only be set programmatically |
 
 ####CompressionStrategy
 Specifies what type of strategy to use when determining if data should be compressed prior to sending to Dynomite. This is expressed in **bytes** and by default is off.
