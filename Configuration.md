@@ -19,7 +19,7 @@ Note that the value of ```{APP}``` below is the value passed to ```DynoJedisBuil
 | [ConnectionPort](#ConnectionPort)                    | 8102                             | dyno.{APP}.connection.port |
 | [ConnectTimeout](#ConnectionTimeout)                 | 3000                             | dyno.{APP}.connection.connectTimeout |
 | [ErrorMonitorFactory](#ErrorMonitorFactory)          | SimpleErrorMonitorFactory        | N/A, can only be set programmatically |
-| [HostSupplier](#HostSupplier)                        | EurekaHostsSupplier              | N/A, set when constructing client instance |
+| [HostSupplier](#hostsupplier)                        | EurekaHostsSupplier              | N/A, set when constructing client instance |
 | [LoadBalancingStrategy](#LoadBalancingStrategy)      | TokenAware                       | dyno.{APP}.lbStrategy |
 | [MaxConnsPerHost](#MaxConnsPerHost)                  | 3                                | dyno.{APP}.connection.maxConnsPerHost |
 | [MaxFailoverCount](#MaxFailoverCount)                | 3                                | dyno.{APP}.connection.maxFailoverCount |
