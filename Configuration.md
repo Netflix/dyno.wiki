@@ -45,14 +45,14 @@ Specifies the threshold in **bytes** upon which a payload will be compressed. Se
 Port that dyno client communicates with Dynomite server nodes.
 
 ```
-ConnectionPoolConfigurationImpl config = new ConnectionPoolConfigurationImpl().setPort(8080)
+config = new ConnectionPoolConfigurationImpl().setPort(8080)
 ```
 
 ####ConnectTimeout
 Specifies the number of **milliseconds** allowable to establish a connection to a Dynomite server node.
 
 ```
-ConnectionPoolConfigurationImpl config = new ConnectionPoolConfigurationImpl().setConnectTimeout(5000)
+config = new ConnectionPoolConfigurationImpl().setConnectTimeout(5000)
 ```
 
 ####ErrorMonitorFactory
@@ -73,21 +73,21 @@ Supplier that provides a collection of [Host](https://github.com/Netflix/dyno/bl
 Specifies the load balancing strategy for the client. By default the client is Token Aware with rack affinity. Valid values are ```TokenAware``` or ```RoundRobin```.
 
 ```
-ConnectionPoolConfigurationImpl config = new ConnectionPoolConfigurationImpl().setLoadBalancingStrategy(LoadBalancingStrategy.RoundRobin)
+config = new ConnectionPoolConfigurationImpl().setLoadBalancingStrategy(LoadBalancingStrategy.RoundRobin)
 ```
 
 ####MaxConnsPerHost
 The number of connections to each Dynomite server node that are maintained. Note that there is no setting for the minimum number of connections, only a max which the client will keep alive and persistent at all times. 
 
 ```
-ConnectionPoolConfigurationImpl config = new ConnectionPoolConfigurationImpl().setMaxConnsPerHost(25)
+config = new ConnectionPoolConfigurationImpl().setMaxConnsPerHost(25)
 ```
 
 ####MaxFailoverCount
 Specifies the number of failover attempts when getting a fallback connection.
 
 ```
-ConnectionPoolConfigurationImpl config = new ConnectionPoolConfigurationImpl().setMaxFailoverCount(2)
+config = new ConnectionPoolConfigurationImpl().setMaxFailoverCount(2)
 ```
 
 ####MaxTimeoutWhenExhausted
@@ -109,7 +109,7 @@ dyno.{APP}.retryPolicy=RetryNTimes:2:true
 Expressed in **milliseconds**, this specifies the amount of time to wait after which an exception will be thrown.
 
 ```
-ConnectionPoolConfigurationImpl config = new ConnectionPoolConfigurationImpl().setSocketTimeout(2000)
+config = new ConnectionPoolConfigurationImpl().setSocketTimeout(2000)
 ```
 
 ####TokenMapSupplier
