@@ -2,8 +2,8 @@
 
 [[Configuration]]
 
-[[Connection pool architecture]]
+[[Pipelining]]
 
 [[Scatter Gather Operations]]
 
-[[Getting started with SpyMemcached Client]]
+[[Connection pool architecture]]
