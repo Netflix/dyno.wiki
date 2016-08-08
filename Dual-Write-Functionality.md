@@ -60,7 +60,7 @@ public DynoDualWriterExample(String clusterName, String shadowClusterName, Disco
 
     // Create a Dial implementation 
     Dial customerDial = new DynoDualWriterClient.Dial() {
-        private final int range = 25;
+        private int range = 25;
         
         @Override
         public boolean isInRange(String key) {
