@@ -8,9 +8,9 @@ Enabling dual writes can be as simple as creating the three properties listed be
 ### Configuration
 The following properties are applicable to Dual Writes:
 
-* dyno.{APP}.dualwrite.enabled - true/false
-* dyno.{APP}.dualwrite.cluster - name of the shadow cluster
-* dyno.{APP}.dualwrite.percentage - amount of traffic to send to the shadow cluster
+* `dyno.{APP}.dualwrite.enabled` - true/false
+* `dyno.{APP}.dualwrite.cluster` - name of the shadow cluster
+* `dyno.{APP}.dualwrite.percentage` - amount of traffic to send to the shadow cluster
 
 You can control dual writes solely using these properties or programmatically (see below) or using any combination of the two.
 
@@ -65,6 +65,11 @@ public DynoDualWriterExample(String clusterName, String shadowClusterName, Disco
         @Override
         public boolean isInRange(String key) {
             return (Integer.intValue(key) % 100) < range;            
+        }
+
+        @Override
+        public boolean isInRange(byte[] key) {
+            return false;
         }
         
         @Override
