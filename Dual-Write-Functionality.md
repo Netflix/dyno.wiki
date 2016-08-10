@@ -1,6 +1,6 @@
 # Dual Writes
 
-An application can enable dual writes in order to send shadow traffic to a different dynomite cluster. This is useful in scenarios where a client wishes to eventually migrate to the 'shadow' cluster, for example, to move to a cluster with more capacity.
+An application can enable dual writes in order to send shadow traffic to a different dynomite cluster. This is useful in scenarios where a client wishes to eventually migrate to the 'shadow' cluster, for example, to move to a cluster with more capacity, or test the performance of different storage engines under Dynomite.
 
 ### Setup
 Enabling dual writes can be as simple as creating the three properties listed below. This will return an instance of DynoDualWriterClient which inherits from DynoJedisClient, so you will not need to change any application code to use this feature.
