@@ -23,7 +23,7 @@ DynoJedisClient jClient = new DynoJedisClient.Builder()
 ### No DiscoveryClient? Add in your own host supplier
 
 Note that Dyno needs a host supplier so that it knows how to connect to your dynomite cluster. 
-This tells is where the dynomite hosts are, so that it can bootstrap it's connection pool. At Netflix, we use the [**Eureka based HostSupplier**](https://github.com/Netflix/dyno/blob/master/dyno-contrib/src/main/java/com/netflix/dyno/contrib/EurekaHostsSupplier.java) The EurekaHostsSupplier needs the **DiscoveryClient** to be inited. 
+This tells it where the dynomite hosts are so that it can bootstrap its connection pool. At Netflix, we use the [**Eureka based HostSupplier**](https://github.com/Netflix/dyno/blob/master/dyno-contrib/src/main/java/com/netflix/dyno/contrib/EurekaHostsSupplier.java) The EurekaHostsSupplier needs the **DiscoveryClient** to be inited. 
 
 If you don't use any of this, no problem! Just add in your own host supplier. 
 Here is a simple example on how to do that. 
