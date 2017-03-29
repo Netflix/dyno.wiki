@@ -9,3 +9,5 @@
 [[Dual Write Functionality]]
 
 [[Connection pool architecture]]
+
+[[Artifactory]]
