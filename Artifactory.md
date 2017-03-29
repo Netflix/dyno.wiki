@@ -1,6 +1,6 @@
 There are two repositories that we use depending on the type of release, Stable or Release Candidate (RC)
 
-## stable releases
+## Stable releases
 ````
     repositories {
         jcenter()
