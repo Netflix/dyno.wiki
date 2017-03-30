@@ -2,7 +2,6 @@ Artifacts are published in jCenter through the Travis script. The logic The logi
 
 The following is the description of how the `build.gradle` should look in terms of the repositories to find the published artifacts.
 
-## Stable releases
 ````
     repositories {
         jcenter()
