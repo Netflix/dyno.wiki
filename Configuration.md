@@ -109,7 +109,7 @@ dyno.{APP}.retryPolicy=RetryNTimes:2:true
 Expressed in **milliseconds**, this specifies the amount of time to wait after which an exception will be thrown.
 
 ```
-config = new ConnectionPoolConfigurationImpl().setSocketTimeout(2000)
+config = new ConnectionPoolConfigurationImpl().setSocketTimeout(12000)
 ```
 
 #### TokenMapSupplier
