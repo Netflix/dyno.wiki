@@ -7,3 +7,15 @@ The following is the description of how the `build.gradle` should look in terms 
         jcenter()
     }
 ````
+
+Release candidates are released under the following [oss-candidate](https://dl.bintray.com/netflixoss/oss-candidate/) repository. The `build.gradle` would as follows
+
+```
+repositories {
+    mavenCentral()
+    maven {
+        url 'https://dl.bintray.com/netflixoss/oss-candidate/'
+    }
+}
+
+```
