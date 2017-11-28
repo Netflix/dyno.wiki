@@ -6,11 +6,11 @@ The limitation of the Dyno pipelines is that they do not allow to perform pipeli
 
 To get around this limitation we want to add the support of [Hash Tags](https://github.com/Netflix/dynomite/blob/dev/notes/recommendation.md#hash-tags) such that we can do a pipeline operation in the value defined in the hashtag. This will bypass the limitation of Dyno that pipelines can be done in the same key as pipelines will be created on the hashtag, and therefore significantly improve the performance.
 
-## What is Hashtag
+## What is a Hashtag?
 
 [Hash Tags](http://antirez.com/post/redis-presharding.html) enables you to use part of the key for calculating the hash. When the hashtag is present, we use part of the key within the tag as the key to being used for consistent hashing. Otherwise, we use the full key as is. Hashtags enable you to map different keys to the same server as long as the part of the key within the tag is the same.
 
-For example, the configuration of server pool _beta_, also shown below, specifies a two character hash_tag string - "{}". This means that keys "user:{user1}:ids" and "user:{user1}:tweets" map to the same server because we compute the hash on "user1". For a key like "user:user1:ids", we use the entire string "user:user1:ids" to compute the hash and it may map to a different server.
+For example, the configuration of server pool _beta_, also shown below, specifies a two character hash_tag string - "{}". This means that keys "user:{user1}:ids" and "user:{user1}:tweets" map to the same server because we compute the hash on "user1". For a key like "user:user1:ids", we use the entire string "user:user1:ids" to compute the hash and it may map to a different server. A Dynomite YML file could look like:
 
     beta:
       listen: 127.0.0.1:22122
@@ -25,6 +25,9 @@ For example, the configuration of server pool _beta_, also shown below, specifie
        - 127.0.0.1:6381:1 server2
        - 127.0.0.1:6382:1 server3
        - 127.0.0.1:6383:1 server4
+
+Fundamentally, hashtags allow the client to deterministically positions keys instead of only being dependent on the token-aware algorithm. In other words, it combines the best of both worlds. However, if used in incorrectly it may create hot spots.
+
 
 ## Implementation
 
