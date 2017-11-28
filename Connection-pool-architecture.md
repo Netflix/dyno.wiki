@@ -1,4 +1,4 @@
-###Overview
+### Overview
 Dyno was largely inspired from [Astyanax](https://github.com/Netflix/astyanax/wiki) which is the connection pool library for talking to Cassandra. Dyno was written as a generic connection pool library which is highly configurable and pluggable. It is also agnostic to the client protocol underneath. Hence one can use Dyno with different plugins underneath such as Jedis, Memcached, HttpClient, Thrift etc. 
 
 With the first release of Dyno, we have the plugin impl for [Jedis Client](https://github.com/xetorthio/jedis) for talking to a Redis based Dynomite system. 
