@@ -1,12 +1,16 @@
-[[Getting started with Redis Client]]
+* [[Getting started with Redis Client]]
 
-[[Configuration]]
+* [[Configuration]]
 
-[[Pipelining]]
+* [[Pipelining]]
 
-[[Scatter Gather Operations]]
+* [[Features]]
 
-[[Dual Write Functionality]]
+ * [[Scatter Gather Operations]]
+
+ * [[Dual Write Functionality]]
+
+ * [[Hashtags]]
 
 [[Connection pool architecture]]
 
