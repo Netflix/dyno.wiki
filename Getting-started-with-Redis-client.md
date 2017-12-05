@@ -27,7 +27,7 @@ This tells it where the dynomite hosts are so that it can bootstrap its connecti
 
 If you don't use any of this, no problem! Just add in your own host supplier. 
 Here is a simple example on how to do that. 
-**Note the rack being supplied to the hosts. That is important for dyno so that it can do rack aware load balancing for you**
+**Note the rack being supplied to the hosts. That is important for dyno so that it can do rack aware load balancing for you. Also the port should be the Dynomite listen port**
 
 ```java
 		
