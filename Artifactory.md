@@ -8,7 +8,7 @@ The following is the description of how the `build.gradle` should look in terms 
     }
 ```
 
-Release candidates are released under the following [oss-candidate](https://dl.bintray.com/netflixoss/oss-candidate/) repository. The `build.gradle` would as follows
+Release candidates are released under the following [oss-candidate](https://dl.bintray.com/netflixoss/oss-candidate/) repository. The `build.gradle` would be as follows
 
 ```
 repositories {
