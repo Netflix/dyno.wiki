@@ -103,3 +103,5 @@ To move all traffic from one cluster to another, the following steps can be take
 2. Run in this mode until the TTL has expired for all data in the original cluster.
 3. Restart the application with dual-writes disabled, using the dual-write cluster name in the builder value for ```withDynomiteCluster()```.
 
+### Pipeline operations
+Dual-writer client also support pipeline operations. See the [pipelining wiki](https://github.com/Netflix/dyno/wiki/Pipelining) on how to use it.
