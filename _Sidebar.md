@@ -5,5 +5,6 @@
   * [[Scatter Gather Operations]]
   * [[Dual Write Functionality]]
   * [[Hashtags]]
+  * [[Expire Hash]]
 * [[Connection pool architecture]]
 * [[Artifactory]]
