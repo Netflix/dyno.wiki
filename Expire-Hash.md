@@ -1,8 +1,8 @@
 # TL;DR 
-Redis natively doesn’t support TTLs on redis hash fields (secondary keys). Dynomite client (Dyno) will provide new set of APIs to provide this functionality by maintaining additional metadata, transparent to application.
+Redis natively doesn’t support TTLs on redis hash fields (secondary keys). Dynomite client (Dyno) adds a new set of APIs to provide this functionality by maintaining additional metadata, transparent to the application.
 
 # Background
-Redis hash stores a mapping of keys to values. A hash-key is associated with a hash and all its {field, value} pairs share a common TTL (timeout). Upon Timeout, the hash and all its items are deleted. Redis natively doesn’t support individual hash fields (secondary keys) with dedicated timeouts.
+Redis hash stores a mapping of keys to values. A hash-key is associated with a hash and all its `{field, value}` pairs share a common TTL (timeout). Upon the timeout has expired, the hash and all its items are deleted. Redis natively doesn’t support individual hash fields (secondary keys) with dedicated timeouts.
 
 # Design
 Expire hash is purely a composite data type created and maintained by dyno client by providing a new set of APIs. Neither Jedis client, Dynomite Server or Redis are aware of this new data-type nor provide additional support in creating and maintaining it. 
@@ -22,7 +22,7 @@ A new set of expire hash APIs will be added to dyno client for applications. Not
 [Here](https://github.com/Netflix/dyno/blob/master/dyno-jedis/src/main/java/com/netflix/dyno/jedis/DynoJedisCommands.java) is a list of supported APIs.
 
 # Example
-Set the hashtag config.
+Set the [hashtag](https://github.com/Netflix/dyno/wiki/Hashtags) config.
 
 ```dyno.{APP_NAME}.hashtag={}```
 
