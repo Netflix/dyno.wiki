@@ -10,7 +10,9 @@ Redis hash stores a mapping of keys to values. A hash-key is associated with a h
 Expire hash is purely a composite data type created and maintained by dyno client by providing a new set of APIs. Neither Jedis client, Dynomite Server or Redis are aware of this new data-type nor provide additional support in creating and maintaining it. 
 
 **Expire Hash** is a redis hash that supports TTL on Redis hash fields (secondary keys). Expire hash is composed of Redis hash to store data and Redis Sorted set to store secondary key TTL metadata. Applications will be able to directly control the expiration of hash fields through APIs. Both data and metadata is tracked in different redis data types and updated appropriately upon invoking relevant APIs. Each hash will have its fields’ TTL metadata stored in dedicated redis sorted set. TTLs are maintained as expiration timestamps since epoch, and will be stored as a score for each member in the sorted set. 
+
 [[/images/Dynomite-ExpireHash.png | align=center]]
+
 ## Storage
 Having a sorted set for metadata will introduce additional storage overhead. Also, the latency in reads/writes to expire hash will be higher due to metadata updates. Additional latencies are a result of removing expired fields.
 
