@@ -2,7 +2,7 @@
 Redis natively doesn’t support TTLs on redis hash fields (secondary keys). Dynomite client (Dyno) adds a new set of APIs to provide this functionality by maintaining additional metadata, transparent to the application.
 
 # Background
-Redis hash stores a mapping of keys to values. A hash-key is associated with a hash and all its `{field, value}` pairs share a common TTL (timeout). Upon the timeout has expired, the hash and all its items are deleted. Redis natively doesn’t support individual hash fields (secondary keys) with dedicated timeouts.
+Redis hash stores a mapping of keys to values. A hash-key is associated with a hash and all its `{field, value}` pairs share a common TTL (timeout). On timeout expiry, the hash and all its items are deleted. Redis natively doesn’t support individual hash fields (secondary keys) with dedicated timeouts.
 
 # Design
 Expire hash is purely a composite data type created and maintained by dyno client by providing a new set of APIs. Neither Jedis client, Dynomite Server or Redis are aware of this new data-type nor provide additional support in creating and maintaining it. 
